@@ -28,7 +28,7 @@ build lists; the build prints its resorts, so each one can be checked against th
 
 ```json
 {"id": "osa:<smallest member ski-area id>", "name": "…", "country": "GE", "region": "…" , "footprint": [west, south, east, north],
- "bbox": [west, south, east, north], "lifts": 24, "runs": 62, "skiAreaIds": ["…"]}
+ "bbox": [west, south, east, north], "lifts": 24, "runs": 62, "skiAreaIds": ["…"], "elevation": {"base": 1988, "top": 3247}}
 ```
 
 - `id` — `osa:` plus the smallest of the member ski-area ids (compared as strings). It follows the data: if a resort's membership changes
@@ -40,6 +40,9 @@ build lists; the build prints its resorts, so each one can be checked against th
   download covers. Coordinates have 5 decimals.
 - `lifts`, `runs` — how many distinct lifts and runs are linked to the members (at least 1 each: a ski area with no lift or no run, or one
   marked abandoned or disused, is not listed). `skiAreaIds` — the member ids, sorted.
+- `elevation` — optional, whole metres: `base` is the lowest point of the members' runs (rounded down), `top` the highest point of their lifts
+  and runs (rounded up), `-500 ≤ base < top ≤ 9000`. A resort whose data gives no run height (or breaks those bounds) has no `elevation`; a
+  reader must accept a row without it.
 
 Ski areas whose footprints lie within 3 km of each other are one resort (and one download): OpenSkiMap often splits one resort into several
 named zones. The catalog is **merged** on every build: a cell that was not rebuilt keeps its row and its URL, so the catalog keeps naming
